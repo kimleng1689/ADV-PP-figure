@@ -1,0 +1,56 @@
+{% extends 'admin/layout.html' %}
+
+{% block title %}Product Management{% endblock %}
+{% block header %}Products{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Product List</h3>
+                <div class="card-tools">
+                    <a href="/admin/product/create" class="btn btn-primary btn-sm">Add New Product</a>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in products %}
+                        <tr>
+                            <td>{{ product.id }}</td>
+                            <td>
+                                {% if product.image %}
+                                <img src="/static/SkullPanda/{{ product.image }}" alt="{{ product.name }}"
+                                    style="height: 50px;">
+                                {% else %}
+                                No Image
+                                {% endif %}
+                            </td>
+                            <td>{{ product.name }}</td>
+                            <td>${{ product.price }}</td>
+                            <td>{{ product.stock }}</td>
+                            <td>
+                                <a href="/admin/product/edit/{{ product.id }}" class="btn btn-info btn-sm">Edit</a>
+                                <a href="/admin/product/delete/{{ product.id }}" class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Are you sure?')">Delete</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

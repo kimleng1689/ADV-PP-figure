@@ -1,0 +1,64 @@
+{% extends 'master.html' %}
+{% block content %}
+    <!-- Slider -->
+    <div class="hero">
+        <div class="slider" style="background: url('/static/slider/3.jpg') center/cover no-repeat">
+            <section class="content">
+                <span>SKULLPANDA</span>
+                <p>The probability of drawing the secret figurine in this series is 1/120.</p>
+            </section>
+        </div>
+    </div>
+    <!-- Section -->
+    <section class="top-list">
+        <h2>Top List</h2>
+        <p>Our Best Seller</p>
+        <div class="menu-cards">
+            {% for item in figures[:4] %}
+            <div class="card">
+                <div class="categ   ory">{{ item['category'] }}</div>
+                <img src="{{ url_for('static', filename='SkullPanda/' + item['image']) }}">
+                <h6>{{ item['name'] }}</h6>
+                <div class="price">${{ item['price'] }}</div>
+                <input type="button" class="pro-cart btn-add-cart" value="Add to Cart" data-id="{{ item['id'] }}" data-title="{{ item['name'] }}"  data-image="{{ url_for('static', filename='SkullPanda/' + item['image']) }}" data-price="{{ item['price'] }}">
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    <!-- Information -->
+    <section class="about" >
+        <div class="about-text">
+          <h2>WELCOME</h2>
+          <p><strong>SNUGGLESPROUT</strong> — THE LAND that everyone waiting for is opening.</p>
+          <p>NO MATTER WHO YOU ARE, where you from, KIDs or ADULTs, WE ARE happy to welcome you all to come inside our world.</p>
+        </div>
+        <div class="badges">
+          <div class="badge">BEAUITFUL</div>
+          <div class="badge">LOVELY</div>
+          <div class="badge">MAGICAL</div>
+          <div class="badge">MEMORABLE</div>
+        </div>
+    </section>
+    <!-- About -->
+    <div class="content">
+        <section class="feature reverse">
+            <div class="text">
+                <h2>01<span>INNER FLOW</span></h2>
+                <p>The physical space was designed by artist Liang Chen, who is known for leveraging modern materials and spatial structure design in order to talk contemporary art.</p>
+            </div>
+            <div class="image">
+                <img src="/static/slider/01-1.png" alt="INNER FLOW IMAGE">
+            </div>
+        </section>
+
+        <section class="feature">
+            <div class="text">
+                <h2>02<span>POP TOY SHOW</span></h2>
+                <p>Launched in 2017, POP TOY SHOW (PTS) has rapidly grown to become the largest and most beloved international IP toy show in Asia. It has attracted more than 500 global artists and 300,000 visitors.</p>
+            </div>
+            <div class="image">
+                <img src="/static/slider/02.png" alt="POP TOY SHOW IMAGE">
+            </div>
+        </section>
+    </div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'admin/layout.html' %}
+
+{% block title %}Edit Product{% endblock %}
+{% block header %}Edit Product: {{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card card-info shadow">
+            <form method="POST" enctype="multipart/form-data">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="name" class="form-label">Product Name</label>
+                            <input type="text" class="form-control" id="name" name="name" value="{{ product.name }}"
+                                required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="category_id" class="form-label">Category</label>
+                            <select class="form-select" id="category_id" name="category_id" required>
+                                {% for cat in categories %}
+                                <option value="{{ cat.id }}" {{ 'selected' if cat.id==product.category_id }}>{{ cat.name
+                                    }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="cost" class="form-label">Cost ($)</label>
+                            <input type="number" step="0.01" class="form-control" id="cost" name="cost"
+                                value="{{ product.cost }}" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="price" class="form-label">Price ($)</label>
+                            <input type="number" step="0.01" class="form-control" id="price" name="price"
+                                value="{{ product.price }}" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="stock" class="form-label">Stock</label>
+                            <input type="number" step="0.01" class="form-control" id="stock" name="stock"
+                                value="{{ product.stock }}">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-2">
+                            {% if product.image %}
+                            <img src="/static/SkullPanda/{{ product.image }}" class="img-thumbnail"
+                                style="height: 80px;">
+                            {% endif %}
+                        </div>
+                        <div class="col-md-5">
+                            <label for="image" class="form-label">Update Image (Upload)</label>
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                        </div>
+                        <div class="col-md-5">
+                            <label for="image_url" class="form-label">Or Image Filename</label>
+                            <input type="text" class="form-control" id="image_url" name="image_url"
+                                value="{{ product.image }}">
+                        </div>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description"
+                            rows="3">{{ product.description }}</textarea>
+                    </div>
+                </div>
+                <div class="card-footer bg-light">
+                    <button type="submit" class="btn btn-info px-4">Update Product</button>
+                    <a href="/admin/product" class="btn btn-outline-secondary px-4">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

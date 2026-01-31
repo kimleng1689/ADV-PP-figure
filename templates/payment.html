@@ -1,0 +1,127 @@
+{% extends 'master.html' %}
+{% block content %}
+
+    <main class="checkout-container">
+        <section class="billing-details">
+            <h2>BILLING DETAILS</h2>
+            <form method="post" action="/place-order">
+                <div class="form-group">
+                    <label for="country">Country*</label>
+                    <input name="country" required type="text" id="country" placeholder="United Kingdom (UK)">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="full-name">Full Name*</label>
+                        <input name="fullname" required type="text" id="full-name" placeholder="Your Full Name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address*</label>
+                    <textarea name="address" required id="address" rows="4" placeholder="Street Address"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address*</label>
+                        <input name="email" required type="email" id="email" placeholder="Street Address">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone*</label>
+                        <input name="phone" required type="tel" id="phone" placeholder="phone number">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="order-notes">Order Notes</label>
+                    <textarea name="note" id="order-notes" rows="3" placeholder="Notes about your order, eg. special notes for delivery"></textarea>
+                </div>
+                <input type="hidden" id="cart_item" name="cart_item">
+                <button type="submit" class="checkout-button">CHECK OUT</button>
+            </form>
+        </section>
+
+        <section class="payment-details">
+            <h2>YOUR PAYMENT DETAILS</h2>
+            <div class="payment-summary">
+                <div id="item_box">
+
+                </div>
+
+            </div>
+
+            <div class="order-totals">
+                <div class="total-row order-total-final">
+                    <strong>Total(USD):</strong>
+                    <strong>
+                        $ <span id="label_total_usd">18.50</span>
+                        <br>
+                        R <span id="label_total_khr">80,000</span>
+                    </strong>
+                </div>
+            </div>
+
+            <div class="payment-methods">
+                <div class="payment-option">
+                    <label for="bank-transfer">Direct Bank Transfer</label>
+                    <p>Make your payment directly into our bank account. Please use your Order ID as the payment reference. Your order won't be shipped until the funds have cleared in our account.</p>
+                </div>
+                <div class="payment-option">
+                    <label for="credit-card">Credit Card</label>
+                    <div class="card-icons">
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                        <i class="fab fa-cc-amazon-pay"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="back-button-wrapper" style="display: flex;">
+                <a href="/cart" class="back-button">← Back to Cart</a>
+            </div>
+        </section>
+    </main>
+
+{% endblock %}
+
+{% block custom_script %}
+<script>
+    const itemBox = document.getElementById('item_box');
+    const carts = JSON.parse(localStorage.getItem('carts') ?? '[]');
+    document.getElementById('cart_item').value = JSON.stringify(carts)
+
+    let cartHtml = '';
+    let total = 0
+
+    carts.forEach((item, index) => {
+        total += (item.price * item.qty)
+        cartHtml += `
+            <div class="product-item">
+                <div class="product-info" style="display:flex; width: 250px;">
+                    <p class="product-name">${item.name}</p>
+                </div>
+                <div class="middle" style="border-radius: 2px; display: flex; align-items: center;">
+                    <p class="product-price" >$${item.price} x ${item.qty} = </p>
+                </div>
+                <div class="right">
+                    <p><strong>${item.price * item.qty}</strong></p>
+                </div>
+            </div>
+        `;
+    });
+    document.getElementById('label_total_usd').innerText = total
+    document.getElementById('label_total_khr').innerText = (total * 4100).toLocaleString(2)
+
+    itemBox.innerHTML = cartHtml;
+
+    function CartCount() {
+        const totalItems = carts.reduce((sum, item) => sum + item.qty, 0);
+        const cartLink = document.querySelector('a[href="/cart"]');
+        if (cartLink) {
+            cartLink.textContent = `CARTS(${totalItems})`;
+        }
+    }
+    CartCount();
+</script>
+{% endblock %}

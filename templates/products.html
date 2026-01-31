@@ -1,0 +1,19 @@
+{% extends 'master.html' %}
+{% block content %}
+	<h1>SKULLPANDA SERIES</h1>
+        <div class="menu-cards">
+            {% for item in figures %}
+                <div class="card">
+                    <div class="category">{{ item['category'] }}</div>
+                    <img src="{{ url_for('static', filename='SkullPanda/' + item['image']) }}">
+                    <h6>{{ item['name'] }}</h6>
+                    <div class="price">${{ item['price'] }}</div>
+                    <input type="button" class="pro-cart btn-add-cart" value="Add to Cart"
+                        data-id="{{ item['id'] }}"
+                        data-title="{{ item['name'] }}"
+                        data-image="{{ url_for('static', filename='SkullPanda/' + item['image']) }}"
+                        data-price="{{ item['price'] }}">
+                </div>
+            {% endfor %}
+        </div>
+{% endblock %}

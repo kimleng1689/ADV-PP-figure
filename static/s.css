@@ -1,0 +1,526 @@
+*{ margin: 0; padding: 0; box-sizing: border-box; }
+body{
+    font-family: 'segoe ui', sans-serif;
+    background: #FADADD;
+    color: #222; line-height: 1.6;
+    overflow-x: hidden;
+}
+a{ text-decoration: none; color: inherit; }
+.navbar{
+    display: flex; justify-content: space-between;
+    padding: 20px 40px; line-height: 2;
+    align-items: center; background: pink;
+}
+.logo{ font-size: 16px; font-weight: bolder; color: whitesmoke;}
+.navbar .nav{ display: flex; align-items: center; gap: 30px;}
+.navbar a{ font-size: 16px; color: white; font-weight: bold}
+.navbar a:active{ border-bottom: 2px solid lightpink; }
+.navbar a:hover{color: lightcoral; transform: scale(1.1);}
+.avatar{ width: 30px; height: 30px; border-radius: 50%; }
+.hero .slider{ position: relative; z-index: 0; }
+.slider::before{
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 100% 50%, transparent 60%, rgba(0,0,0,0.9) 80%);
+    z-index: -1;
+}
+.hero .slider .content{
+    min-height:100vh;
+    display: flex; justify-content: center;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+}
+.hero .slider .content span{
+    font-family: 'segoe ui' ,sans-serif;
+    font-weight: bolder;
+    font-size: 2rem;
+    color: white;
+    text-transform: uppercase;
+}
+.hero .slider .content p{
+    font-size: 1.5rem;
+    display: flex; gap: 1.5rem;
+    text-align: left; font-weight: bold;
+    color: white;
+    line-height: 1.8; max-width: 50rem;
+}
+/*<!-- TOP LIST STYLE -->*/
+.top-list{ text-align: center; padding: 40px; }
+.top-list h2{ font-size: 28px; }
+.top-list p { color: #555; margin-bottom: 30px; }
+.menu-cards {
+    display: flex; justify-content: space-around;
+    flex-wrap: wrap; gap: 20px;
+}
+.card {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+  padding: 15px;
+  width: 250px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.card h3, price {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.card .category {
+    position: absolute; font-weight: bold;
+    top: 10px; left: 10px;
+    background: lightcoral;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+.card .carts{
+    margin-top: 10px; font-weight: bold;
+    background-color: #C1E1C1;
+    color: black; padding: 5px 15px;
+    border-radius: 20px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+.card:hover .carts{
+    background-color: #FFF5E1;
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/*<!-- IMFORMATION STYLE -->*/
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.feature {
+  display: flex;
+  margin-bottom: 60px;
+  align-items: center;
+}
+
+.feature.reverse { flex-direction: row-reverse; }
+
+.text {
+  flex: 1;
+  padding: 20px;
+}
+
+.text h2 {
+  font-size: 40px;
+  color: darkgray;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.text h2 span {
+  display: block;
+  font-size: 20px;
+  color: #000;
+  margin-top: 10px;
+}
+
+.text p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.image {
+  flex: 1;
+  padding: 20px;
+}
+
+.image img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/*<!-- ABOUT STYLE -->*/
+.about {
+  padding: 60px;
+  text-align: center;
+  background: lightcoral;
+}
+
+.about h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.badge {
+  background: #dcedc8;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+/*<!-- FOOTER STYLE -->*/
+footer {
+  background-color: black;
+  color: #fff;
+  padding: 40px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.footer-column { margin: 10px; }
+
+.footer-column h3 {
+  margin-bottom: 15px;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+.footer-column ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.footer-column ul li { margin: 8px 0; }
+
+.footer-column ul li a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.footer-column ul li a:hover { text-decoration: underline; }
+
+.footer-bottom {
+  border-top: 1px solid #fff;
+  margin-top: 30px;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.social-icons{ margin-bottom: 10px; }
+.social-icons a {
+  margin: 0 10px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 20px;
+}
+
+.legal-links { margin-top: 10px; }
+
+.legal-links a {
+  color: #fff;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+.legal-links a:hover { text-decoration: underline; }
+
+/*<!-- FIGURES STYLE -->*/
+h1{ text-align: center; margin-bottom: 10px; color: black }
+
+.menu-section{
+    display: flex; flex-direction: row;
+    overflow-x: auto; gap: 20px;
+    padding-bottom: 10px; scroll-behavior: smooth;
+}
+
+.card h6{ margin: 10px 0 5px; }
+
+.pro-cart{
+    margin-top: 10px; font-weight: bold;
+    background-color: #C1E1C1;
+    color: black; padding: 5px 15px;
+    border-radius: 20px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+.pro-cart:hover{
+    background-color: #FFF5E1;
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 600px) {
+    .menu-section{
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/*<!-- PAYMENT STYLE -->*/
+.checkout-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.billing-details, .payment-details {
+    background-color: lightpink;
+    padding: 30px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    flex: 1;
+}
+
+.billing-details h2, .payment-details h2 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px; color: white;
+}
+
+.form-group { margin-bottom: 15px; }
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500; color: white;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.form-group textarea { resize: vertical; }
+
+.form-row { display: flex; gap: 20px; }
+
+.form-row .form-group { flex: 1; }
+
+.payment-summary {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.product-item {
+    display: flex;
+    justify-content: space-between;
+    /*align-items: ;*/
+    margin-bottom: 15px;
+    position: relative;
+    /*flex-direction: row;*/
+
+}
+
+.product-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    margin-right: 15px;
+    border-radius: 3px;
+}
+
+.product-name { font-weight: 500; }
+
+.product-price {
+    color: #555;
+    font-size: 14px;
+}
+
+/* Style for the Remove button without changing its position */
+.btn-remove {
+    background-color: #dc3545;  /* Red */
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    position: absolute;         /* Keeps it floating */
+    right: 15px;                /* 15px from right edge of container */
+    top: 50%;                  /* Vertically center */
+    transform: translateY(-50%);
+}
+
+.btn-remove:hover {
+    background-color: #bd2130;  /* Darker red on hover */
+}
+
+.order-totals {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    margin-top: 20px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 20px;
+    border-radius: 10px;
+    font-weight: 500; color: white;
+    background-color: #bfa170;
+}
+
+.order-total-final {
+    font-weight: 600;
+    font-size: 1.1em;
+    color: white;
+}
+
+.payment-methods { margin-top: 30px; }
+
+.payment-option { margin-bottom: 20px; }
+
+.payment-option label {
+    font-weight: 500;
+    cursor: pointer;
+    display: block;
+    margin-bottom: 5px; color: white;
+}
+
+.payment-option p {
+    font-size: 14px;
+    color: #666;
+    margin-top: 5px;
+}
+
+.card-icons { margin-top: 10px; }
+
+.card-icons i {
+    font-size: 30px;
+    margin-right: 5px;
+    color: #555;
+}
+
+.checkout-button {
+    width: 100%;
+    padding: 15px;
+    background-color: #d1b181;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.checkout-button:hover { background-color: #bfa170; }
+.back-button-wrapper {
+    text-align: left;
+    margin: 20px 0 20px 40px;
+}
+.back-button {
+    display: inline-block;
+    padding: 5px 10px;
+    background-color: #ffb6c1;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #ff69b4;
+    color: white;
+}
+
+/*<!-- CONTACT STYLE -->*/
+.contact-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    flex-wrap: wrap; background: lightpink;
+}
+
+.contact-info, .contact-form-section {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+}
+
+.contact-info p {
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.contact-form-section {
+    flex: 2;
+    min-width: 400px;
+}
+
+.contact-form .form-group {
+    margin-bottom: 20px;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500; color: #222222;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 15px;
+    background-color: #333;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.submit-button:hover {
+    background-color: #555;
+}

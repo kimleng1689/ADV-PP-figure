@@ -1,0 +1,43 @@
+{% extends 'admin/layout.html' %}
+
+{% block title %}Category Management{% endblock %}
+{% block header %}Categories{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Category List</h3>
+                <div class="card-tools">
+                    <a href="/admin/category/create" class="btn btn-primary btn-sm">Add New Category</a>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cat in categories %}
+                        <tr>
+                            <td>{{ cat.id }}</td>
+                            <td>{{ cat.name }}</td>
+                            <td>
+                                <a href="/admin/category/edit/{{ cat.id }}" class="btn btn-info btn-sm">Edit</a>
+                                <a href="/admin/category/delete/{{ cat.id }}" class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Are you sure?')">Delete</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

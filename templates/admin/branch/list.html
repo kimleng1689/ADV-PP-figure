@@ -1,0 +1,47 @@
+{% extends 'admin/layout.html' %}
+
+{% block title %}Branch Management{% endblock %}
+{% block header %}Branches{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Branch List</h3>
+                <div class="card-tools">
+                    <a href="/admin/branch/create" class="btn btn-primary btn-sm">Add New Branch</a>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for branch in branches %}
+                        <tr>
+                            <td>{{ branch.id }}</td>
+                            <td>{{ branch.name }}</td>
+                            <td>{{ branch.phone }}</td>
+                            <td>{{ branch.address }}</td>
+                            <td>
+                                <a href="/admin/branch/edit/{{ branch.id }}" class="btn btn-info btn-sm">Edit</a>
+                                <a href="/admin/branch/delete/{{ branch.id }}" class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Are you sure?')">Delete</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
