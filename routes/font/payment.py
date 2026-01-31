@@ -1,6 +1,9 @@
-from app import app, mail, sendMessage, Message
+from app import app, mail, Message
 from flask import render_template, request,json
 from tabulate import tabulate
+
+from telegram import sendMessage
+
 
 @app.get('/payment')
 def payment():
